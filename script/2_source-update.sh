@@ -29,11 +29,10 @@ then
     git -C ${ROOT_DIR}/_download/modules/mod-ah-bot reset --hard origin/${AC_MODE_AHBOT_REPO_BRANCH}
 
     ##########################################################################################
-    # resetmod-player-bot-level-brackets to latest branch
+    # Remove the old mod-player-bot-level-brackets module: level brackets are built into
+    # mod-playerbots now, and `build` would otherwise still compile the old copy next to it.
     ##########################################################################################
-    git -C ${ROOT_DIR}/_download/modules/mod-player-bot-level-brackets fetch origin
-    git -C ${ROOT_DIR}/_download/modules/mod-player-bot-level-brackets clean -fd
-    git -C ${ROOT_DIR}/_download/modules/mod-player-bot-level-brackets reset --hard origin/${AC_MODE_BRACKETS_REPO_BRANCH}
+    rm -rf ${ROOT_DIR}/_download/modules/mod-player-bot-level-brackets
 
     echo "Executed..."
 
