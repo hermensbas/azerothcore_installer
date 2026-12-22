@@ -98,7 +98,7 @@ compile
 ```
 
 `settings.env` selects the core and module repositories/branches (currently
-`feature/map_extraction_mod_playerbots` for the core and `feature/new_rpg_and_nav_5_bash` for
+`feature/new_movement_system_with_new_map_extract` for both the core and
 mod-playerbots) and the client-data release. After changing it, run `./setup.sh && source ~/.bashrc` again;
 a changed `AC_CLIENT_DATA` is downloaded again on the next `install`.
 
