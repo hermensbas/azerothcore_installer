@@ -1,29 +1,21 @@
 #!/bin/bash
+source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
+
+[ -x "${DATAPATH}/worldserver" ] || die "the server is not compiled, type 'compile' first"
+[ -f "${SERVER_ROOT}/env/dist/etc/worldserver.conf" ] || die "the server is not configured, type 'config' first"
 
 ##########################################################################################
-# Paths for logs and crash dumps
+# Paths for logs and crash dumps. The logs of the last run are deleted, but not while a
+# server still writes to them. Crash logs stay.
 ##########################################################################################
 export LOGS_PATH="/tmp/ac/logs"
 export CRASHES_PATH="/tmp/ac/crashes"
-rm -rf "$LOGS_PATH" "$CRASHES_PATH"
+if [ -z "$(server_pids worldserver)$(server_pids authserver)" ]; then
+    rm -rf /tmp/ac/logs
+fi
 mkdir -p "$LOGS_PATH" "$CRASHES_PATH"
 
-##########################################################################################
-# Sessions
-##########################################################################################
-AUTHSERVER_SESSION="auth-session"
-WORLDSERVER_SESSION="world-session"
-
-# Timestamps for log files
-TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
-AUTH_LOG="$LOGS_PATH/authserver_$TIMESTAMP.log"
-WORLD_LOG="$LOGS_PATH/worldserver_$TIMESTAMP.log"
-GDB_LOG="$CRASHES_PATH/worldserver_gdb_$TIMESTAMP.log"
-
-##########################################################################################
-# Determine SERVER_ROOT based on script location (works with aliases)
-##########################################################################################
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GDB_LOG="$CRASHES_PATH/worldserver_gdb_$(date +"%Y%m%d_%H%M%S").log"
 
 ##########################################################################################
 # Check debug toggle
@@ -34,17 +26,20 @@ if [[ "$1" == "debug" ]]; then
 fi
 
 ##########################################################################################
-# Helper to start a tmux session
+# Helper to start a server in a tmux session
 ##########################################################################################
 start_tmux_session() {
     local session_name=$1
-    local command=$2
+    local server=$2
+    local command=$3
 
-    # If session exists, attach and return
-    if tmux has-session -t "$session_name" 2>/dev/null; then
-        echo "Tmux session '$session_name' already exists. Attaching..."
-        tmux attach-session -t "$session_name"
-        return 0
+    if tmux has-session -t "=$session_name" 2>/dev/null; then
+        if [ -n "$(server_pids "$server")" ]; then
+            echo "$server is already running in tmux session '$session_name'"
+            return 0
+        fi
+        # a session that stayed after its server stopped or crashed
+        tmux kill-session -t "=$session_name"
     fi
 
     # Create new session
@@ -57,8 +52,7 @@ start_tmux_session() {
 
     # Export environment variables inside tmux
     tmux send-keys -t "$session_name" "export LOGS_PATH=$LOGS_PATH; export CRASHES_PATH=$CRASHES_PATH" C-m
-    
-    # Run the command and pipe output to a log file
+
     tmux send-keys -t "$session_name" "$command" C-m
 
     echo "Running '$command' in $session_name"
@@ -70,7 +64,7 @@ start_tmux_session() {
 ##########################################################################################
 
 # Authserver via acore.sh for auto-restart
-AUTH_CMD="${ROOT}/_server/azerothcore/acore.sh run-authserver"
+AUTH_CMD="${SERVER_ROOT}/acore.sh run-authserver"
 
 # Worldserver
 if [[ $DEBUG_MODE -eq 1 ]]; then
@@ -93,7 +87,8 @@ if [[ $DEBUG_MODE -eq 1 ]]; then
     echo
     read -p "Press ENTER to continue..."
     echo
-    WORLD_CMD="cd $ROOT/_server/azerothcore/env/dist/bin && \
+    # SIGTERM goes to the server, so that 'stop' can shut it down
+    WORLD_CMD="cd ${DATAPATH} && \
       gdb \
         -ex \"set logging file $GDB_LOG\" \
         -ex \"set debuginfod enabled on\" \
@@ -103,28 +98,18 @@ if [[ $DEBUG_MODE -eq 1 ]]; then
         -ex \"set confirm off\" \
         -ex \"set print pretty on\" \
         -ex \"set print object on\" \
+        -ex \"handle SIGTERM nostop noprint pass\" \
         -ex \"run\" \
         --args ./worldserver -c ../etc/worldserver.conf"
-
-        # when crash
-        # bt full
-        #thread apply all bt
-        #set logging off
-        #quit
 else
     # via acore.sh for auto-restart
-    WORLD_CMD="$ROOT/_server/azerothcore/acore.sh run-worldserver"
+    WORLD_CMD="${SERVER_ROOT}/acore.sh run-worldserver"
 fi
 
 ##########################################################################################
 # Start servers
 ##########################################################################################
-start_tmux_session "$AUTHSERVER_SESSION" "$AUTH_CMD"
-start_tmux_session "$WORLDSERVER_SESSION" "$WORLD_CMD"
+start_tmux_session "$AUTHSERVER_SESSION" authserver "$AUTH_CMD"
+start_tmux_session "$WORLDSERVER_SESSION" worldserver "$WORLD_CMD"
 
-##########################################################################################
-# Optional: show menu if exists
-##########################################################################################
-if [[ -f "${ROOT}/script/menu.sh" ]]; then
-    source "${ROOT}/script/menu.sh"
-fi
+source "${ROOT_DIR}/script/menu.sh"

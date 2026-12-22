@@ -23,7 +23,7 @@ DELETE FROM `character_queststatus` WHERE `guid` NOT IN (SELECT `guid` FROM `cha
 DELETE FROM `character_queststatus_rewarded` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_reputation` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_skills` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
-DELETE FROM `character_social` WHERE `friend` NOT IN (SELECT `guid` FROM `characters`);
+DELETE FROM `character_social` WHERE `friend` NOT IN (SELECT `guid` FROM `characters`) OR `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_spell` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_spell_cooldown` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_talent` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);

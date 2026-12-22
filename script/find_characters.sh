@@ -1,15 +1,9 @@
 #!/bin/bash
+source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 
 # param 1
-ACCOUNT_NAME=$1;
-if [ -z "$ACCOUNT_NAME" ]
-then
- echo "First parameter 'ACCOUNT_NAME' is required";
- exit 1;
-fi
+[ -n "$1" ] || die "first parameter 'ACCOUNT_NAME' is required"
 
-sed -e "s/{{ACCOUNT_NAME}}/$ACCOUNT_NAME/g" \
-  "${ROOT_DIR}/sql/find_character.sql" > "/tmp/find_character.sql"
-sudo mysql -u root --database="acore_characters" < /tmp/find_character.sql
+run_sql "${ROOT_DIR}/sql/find_character.sql" ACCOUNT_NAME "$1" || die "find the characters"
 
 echo "Find character executed..."
