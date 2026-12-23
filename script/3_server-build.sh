@@ -14,8 +14,8 @@ unzip -tqq "${ROOT_DIR}/_data/data.zip" > /dev/null || \
 
 
 ##########################################################################################
-# mmaps: the server refuses tiles of another version than MMAP_VERSION of the core. The
-# client-data release only has stock tiles, so keep mmaps generated for this core.
+# mmaps: the client-data release has the stock tiles. Bots find better paths with tiles
+# of the generator of this core, so keep those when they are there.
 ##########################################################################################
 MMAPS_KEPT="${ROOT_DIR}/_data/mmaps_generated"
 MMAP_VERSION="$(sed -n 's/^#define MMAP_VERSION \([0-9]*\).*/\1/p' \
@@ -28,7 +28,16 @@ mmaps_version() {
     [ -n "$tile" ] && od -An -tu4 -j8 -N4 "$tile" | tr -d ' '
 }
 
-if [ -n "$MMAP_VERSION" ] && [ "$(mmaps_version "${DATAPATH}/mmaps")" == "$MMAP_VERSION" ]; then
+# true when the first tile in a folder is the same file as in the client-data release
+mmaps_are_stock() {
+    local tile
+    tile="$(find "$1" -maxdepth 1 -name '*.mmtile' -print -quit 2>/dev/null)"
+    [ -n "$tile" ] && unzip -p "${ROOT_DIR}/_data/data.zip" "mmaps/$(basename "$tile")" 2>/dev/null | \
+        cmp -s - "$tile"
+}
+
+if [ -n "$MMAP_VERSION" ] && [ "$(mmaps_version "${DATAPATH}/mmaps")" == "$MMAP_VERSION" ] && \
+    ! mmaps_are_stock "${DATAPATH}/mmaps"; then
     sudo rm -rf "${ROOT_DIR:?}/_data/mmaps_generated"
     sudo mv "${DATAPATH}/mmaps" "$MMAPS_KEPT" || die "keep the mmaps"
 fi
@@ -52,7 +61,7 @@ mkdir -p "${DATAPATH}" && \
 if [ "$(mmaps_version "$MMAPS_KEPT")" == "$MMAP_VERSION" ] && [ -n "$MMAP_VERSION" ]; then
     rm -rf "${DATAPATH:?}/mmaps"
     sudo mv "$MMAPS_KEPT" "${DATAPATH}/mmaps" || die "put the mmaps back"
-    echo "Kept the generated mmaps (version ${MMAP_VERSION})."
+    echo "Kept the generated mmaps."
 fi
 
 
@@ -66,8 +75,11 @@ if [ -n "$MMAP_VERSION" ] && [ "$(mmaps_version "${DATAPATH}/mmaps")" != "$MMAP_
     echo "###########################################################################################"
     echo "## The client-data mmaps are version $(mmaps_version "${DATAPATH}/mmaps"), this core needs version ${MMAP_VERSION}."
     echo "## The server refuses them and bots cannot find a path. After 'compile', generate them:"
-    echo "## see 'MMaps for playerbots' in readme.md"
+    echo "## see 'Generate the mmaps' in readme.md"
     echo "###########################################################################################"
+elif mmaps_are_stock "${DATAPATH}/mmaps"; then
+    echo "The mmaps are the stock ones of the client data. Bots work with them, and find better"
+    echo "paths with generated mmaps: after 'compile', see 'Generate the mmaps' in readme.md"
 fi
 
 echo "Executed... next: compile"

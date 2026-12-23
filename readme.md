@@ -46,8 +46,9 @@ compile
 
 ### 3. Generate the mmaps
 
-Bots need mmaps to find their way. The core branch in `settings.env` refuses the mmaps of the client data
-release (version 20, it needs version 21), so generate them once. This does not need a WoW client.
+Bots need mmaps to find their way. The mmaps of the client data release work, so you can skip this step.
+The generator of the core branch in `settings.env` makes better ones: bots then get stuck less often, for
+example on spiral ramps. Generate them once. This does not need a WoW client.
 
 ```bash
 nano _server/azerothcore/modules/mod-playerbots/extract_ac_client_data.sh
@@ -57,7 +58,8 @@ Set `TOOLS_DIR` to `<installer folder>/_server/azerothcore/env/dist/bin`, `EXTRA
 `EXTRACT_VMAPS` to `false`, and leave `EXTRACT_MMAPS` on `true`. Then run the script. It takes about 8 minutes
 on 24 threads, and longer with fewer. More about this is in `bash-changes.md` in the same folder.
 
-`build` keeps these mmaps as long as the core needs the same version.
+`build` keeps these mmaps as long as the core needs the same version. With the mmaps of the client data
+release, `build` says so at the end.
 
 ### 4. First start
 
