@@ -228,7 +228,7 @@ Let the tank start and the others follow 10 seconds later:
 ```
 
 Where the commands are in the source code of mod-playerbots:
-[ChatActionContext.h](https://github.com/hermensbas/mod-playerbots/blob/test-staging/src/Ai/Base/ChatActionContext.h),
-[ActionContext.h](https://github.com/hermensbas/mod-playerbots/blob/test-staging/src/Ai/Base/ActionContext.h),
-[ChatFilter.cpp](https://github.com/hermensbas/mod-playerbots/blob/test-staging/src/Bot/Cmd/ChatFilter.cpp),
-[PlayerbotMgr.cpp](https://github.com/hermensbas/mod-playerbots/blob/test-staging/src/Bot/PlayerbotMgr.cpp)
+[ChatActionContext.h](https://github.com/hermensbas/mod-playerbots/blob/master/src/Ai/Base/ChatActionContext.h),
+[ActionContext.h](https://github.com/hermensbas/mod-playerbots/blob/master/src/Ai/Base/ActionContext.h),
+[ChatFilter.cpp](https://github.com/hermensbas/mod-playerbots/blob/master/src/Bot/Cmd/ChatFilter.cpp),
+[PlayerbotMgr.cpp](https://github.com/hermensbas/mod-playerbots/blob/master/src/Bot/PlayerbotMgr.cpp)
