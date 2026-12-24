@@ -120,10 +120,10 @@ start
 | `update` | Updates the source code to the latest version of the branches in `settings.env` |
 | `build` | Deletes `_server/` and makes it again from the source code |
 | `compile` | Compiles the server |
-| `compile_debug` | Compiles with debug information |
+| `compile_debug` | Compiles with debug information and without optimization: a slow server, use fewer bots |
 | `config` | Applies `config/` and the realm settings. **Deletes all random bots.** |
 | `start` | Starts the authserver and the worldserver |
-| `start_debug` | The same, with the worldserver in GDB |
+| `start_debug` | The same, with the worldserver in GDB (needs `compile_debug`). See [Server crashes](#server-crashes) |
 | `stop` | Saves all characters and stops both servers |
 | `wow` / `auth` | Opens the console of the worldserver / authserver |
 
@@ -138,6 +138,21 @@ In a console (tmux):
 - Leave it without stopping the server: `Ctrl-b`, then `d`.
 - Scroll with the mouse wheel, or with `Ctrl-b`, then `[` and the arrow keys. `q` ends scrolling.
 - Hold `Shift` while you select text to copy it to your PC.
+
+### Server crashes
+
+`start` restarts the worldserver after a crash. To find the cause, run it in the debugger:
+
+```bash
+stop
+compile_debug                    # once; the server is a lot slower, so use fewer bots
+start_debug
+```
+
+After the next crash, the backtrace of all threads is in `/tmp/ac/crashes/worldserver_gdb_<date>.log`. Copy it
+before you restart the computer: Linux clears `/tmp`. Type `stop` to end the session. When the server hangs,
+press `Ctrl-C` in its console (`wow`) to get the same backtrace. Go back to the fast server with `stop`,
+`compile` and `start`.
 
 ### Public server
 

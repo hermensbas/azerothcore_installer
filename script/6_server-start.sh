@@ -5,6 +5,18 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 [ -f "${SERVER_ROOT}/env/dist/etc/worldserver.conf" ] || die "the server is not configured, type 'config' first"
 
 ##########################################################################################
+# Check debug toggle
+##########################################################################################
+DEBUG_MODE=0
+if [[ "$1" == "debug" ]]; then
+    DEBUG_MODE=1
+    command -v gdb > /dev/null || die "gdb is not installed, type 'sudo apt install gdb'"
+    [ -z "$(server_pids worldserver)" ] || die "the worldserver is running already, type 'stop' first"
+    readelf -S --wide "${DATAPATH}/worldserver" | grep -q '\.debug_info' || \
+        die "the worldserver has no debug information, type 'compile_debug' first"
+fi
+
+##########################################################################################
 # Paths for logs and crash dumps. The logs of the last run are deleted, but not while a
 # server still writes to them. Crash logs stay.
 ##########################################################################################
@@ -16,14 +28,6 @@ fi
 mkdir -p "$LOGS_PATH" "$CRASHES_PATH"
 
 GDB_LOG="$CRASHES_PATH/worldserver_gdb_$(date +"%Y%m%d_%H%M%S").log"
-
-##########################################################################################
-# Check debug toggle
-##########################################################################################
-DEBUG_MODE=0
-if [[ "$1" == "debug" ]]; then
-    DEBUG_MODE=1
-fi
 
 ##########################################################################################
 # Helper to start a server in a tmux session
@@ -69,37 +73,40 @@ AUTH_CMD="${SERVER_ROOT}/acore.sh run-authserver"
 # Worldserver
 if [[ $DEBUG_MODE -eq 1 ]]; then
 
-    #  via GDB with RelWithDebInfo or Debug build (debuginfod downloads missing symbols real-time)
+    #  via GDB (debuginfod downloads missing symbols real-time)
     echo
     echo "======================================================"
     echo " WORLD SERVER DEBUG MODE (GDB)"
     echo "------------------------------------------------------"
-    echo " When a crash happens, type the following in GDB:"
-    echo
-    echo "   bt full"
-    echo "   thread apply all bt"
-    echo "   set logging off"
-    echo "   quit"
-    echo
-    echo " Crash log will be saved to:"
+    echo " After a crash GDB saves the backtrace of all threads to:"
     echo "   $GDB_LOG"
+    echo
+    echo " The console ('wow') then shows the prompt (gdb). Look around there if you want,"
+    echo " and type 'stop' in the normal shell to end it."
+    echo
+    echo " Server hangs? Press Ctrl-C in the console: GDB saves the same backtrace. Type"
+    echo " 'continue' to go on. GDB does this once: after that, type 'bt full' and"
+    echo " 'thread apply all bt' yourself."
     echo "======================================================"
     echo
     read -p "Press ENTER to continue..."
     echo
-    # SIGTERM goes to the server, so that 'stop' can shut it down
+    # GDB must not stop the server for these signals: 'stop' sends SIGTERM and SIGCONT to shut it down, and
+    # SIGPIPE is a broken connection that the server handles. The commands after 'run' are for a crash.
     WORLD_CMD="cd ${DATAPATH} && \
       gdb \
         -ex \"set logging file $GDB_LOG\" \
         -ex \"set debuginfod enabled on\" \
         -ex \"set logging overwrite on\" \
-        -ex \"set logging on\" \
+        -ex \"set logging enabled on\" \
         -ex \"set pagination off\" \
         -ex \"set confirm off\" \
         -ex \"set print pretty on\" \
         -ex \"set print object on\" \
-        -ex \"handle SIGTERM nostop noprint pass\" \
+        -ex \"handle SIGTERM SIGCONT SIGPIPE nostop noprint pass\" \
         -ex \"run\" \
+        -ex \"bt full\" \
+        -ex \"thread apply all bt\" \
         --args ./worldserver -c ../etc/worldserver.conf"
 else
     # via acore.sh for auto-restart

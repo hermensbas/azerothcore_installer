@@ -2,9 +2,12 @@
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 
 if [[ "$1" == "debug" ]]; then
+    # No optimization, so that GDB shows the value of every variable. CMake puts the flags of the build
+    # type (-O2) after CFLAGS and CXXFLAGS, so the -O0 has to replace those. The server is a lot slower.
     export CTYPE=RelWithDebInfo
-    export CFLAGS="-g -O0 -fno-inline"
-    export CXXFLAGS="-g -O0 -fno-inline"
+    export CFLAGS="-g -DNDEBUG"
+    export CXXFLAGS="-g -DNDEBUG"
+    export CCUSTOMOPTIONS="-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O0 -DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O0"
 else
     export CTYPE=Release
 fi

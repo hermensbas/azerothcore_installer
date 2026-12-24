@@ -8,6 +8,11 @@ STOP_TIMEOUT=120
 # Run in the console of a server, this script would end together with that tmux session.
 trap '' HUP
 
+# true when a process is stopped by a debugger
+waits_in_gdb() {
+    grep -qs '^State:.t (tracing stop)' $(printf '/proc/%s/status ' "$@")
+}
+
 stop_server() {
     local server=$1 session=$2 pids waited=0
     pids="$(server_pids "$server")"
@@ -17,6 +22,13 @@ stop_server() {
         kill -TERM $pids
         # a server that was suspended with Ctrl-Z only gets the signal when it runs again
         kill -CONT $pids
+        # At the prompt of GDB (after a crash or Ctrl-C) the server does not run, so it does not get the
+        # signal. With 'continue' it does: it saves and stops, or ends when it has crashed. GDB also
+        # stops it very shortly to pass the signal on, so look twice.
+        if waits_in_gdb $pids && sleep 2 && waits_in_gdb $pids; then
+            echo "$server waits in GDB, continue..."
+            tmux send-keys -t "$session" "continue" C-m
+        fi
         while [ -n "$(server_pids "$server")" ] && [ $waited -lt $STOP_TIMEOUT ]; do
             sleep 1
             waited=$((waited + 1))
