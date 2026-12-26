@@ -18,13 +18,12 @@ update_repo() {
 
 update_repo "${AC_WOTLK_REPO}" "${AC_WOTLK_REPO_BRANCH}" "${DOWNLOAD_ROOT}/azerothcore"
 update_repo "${AC_MODE_PLAYER_BOTS_REPO}" "${AC_MODE_PLAYER_BOTS_REPO_BRANCH}" "${DOWNLOAD_ROOT}/modules/mod-playerbots"
-update_repo "${AC_MODE_AHBOT_REPO}" "${AC_MODE_AHBOT_REPO_BRANCH}" "${DOWNLOAD_ROOT}/modules/mod-ah-bot"
 
 
 ##########################################################################################
-# Remove the old mod-player-bot-level-brackets module: level brackets are built into
-# mod-playerbots now, and `build` would otherwise still compile the old copy next to it.
+# Remove the old modules mod-player-bot-level-brackets and mod-ah-bot: both are built into
+# mod-playerbots now, and `build` would otherwise still compile the old copies next to it.
 ##########################################################################################
-rm -rf "${DOWNLOAD_ROOT:?}/modules/mod-player-bot-level-brackets"
+rm -rf "${DOWNLOAD_ROOT:?}/modules/mod-player-bot-level-brackets" "${DOWNLOAD_ROOT:?}/modules/mod-ah-bot"
 
 echo "Executed... next: build"

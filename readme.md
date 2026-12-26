@@ -1,6 +1,6 @@
 # azerothcore_installer
 
-Installs AzerothCore (WotLK 3.3.5a) with mod-playerbots and mod-ah-bot on Ubuntu, for development and play.
+Installs AzerothCore (WotLK 3.3.5a) with mod-playerbots on Ubuntu, for development and play.
 
 [![Intro!](https://i3.ytimg.com/vi/iCn14KLCerY/maxresdefault.jpg)](https://www.youtube.com/watch?v=iCn14KLCerY)
 
@@ -77,7 +77,6 @@ accounts in its console:
 ```
 account create admin mypass
 account set gmlevel admin 3 -1
-account create ahbot mypass
 ```
 
 Leave the console with `Ctrl-b`, then `d`. Now that the database exists, set the address of the realm. Without
@@ -88,20 +87,7 @@ it, a client on another computer cannot enter the world.
 ./script/update_realm_name.sh
 ```
 
-### 5. Auction house bot and playerbots
-
-Log on with the account `ahbot`, create a character and log off. Look up its id:
-
-```bash
-./script/find_characters.sh ahbot
-```
-
-Set that id in `config/modules/mod_ahbot.conf`:
-
-```ini
-AuctionHouseBot.GUIDs = 1
-AuctionHouseBot.EnableSeller = true
-```
+### 5. Playerbots and the auction house
 
 Set `Playerbots.Enabled = 1` in `config/modules/playerbots.conf` again, and restart:
 

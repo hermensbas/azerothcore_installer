@@ -56,7 +56,6 @@ clone_repo() {
 sudo rm -rf "${ROOT_DIR:?}/_download"
 clone_repo "${AC_WOTLK_REPO}" "${AC_WOTLK_REPO_BRANCH}" "${DOWNLOAD_ROOT}/azerothcore"
 clone_repo "${AC_MODE_PLAYER_BOTS_REPO}" "${AC_MODE_PLAYER_BOTS_REPO_BRANCH}" "${DOWNLOAD_ROOT}/modules/mod-playerbots"
-clone_repo "${AC_MODE_AHBOT_REPO}" "${AC_MODE_AHBOT_REPO_BRANCH}" "${DOWNLOAD_ROOT}/modules/mod-ah-bot"
 
 
 ##########################################################################################

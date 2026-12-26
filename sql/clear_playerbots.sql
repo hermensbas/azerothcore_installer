@@ -4,6 +4,8 @@ DELETE FROM `playerbots_account_type`;
 
 USE `acore_characters`;
 DELETE FROM `characters` WHERE `account` IN (SELECT `id` FROM `acore_auth`.`account` WHERE `username` LIKE 'RNDBOT%') OR `account` NOT IN (SELECT `id` FROM `acore_auth`.`account`);
+DELETE `item_instance` FROM `item_instance` JOIN `auctionhouse` ON `auctionhouse`.`itemguid` = `item_instance`.`guid` WHERE `auctionhouse`.`itemowner` NOT IN (SELECT `guid` FROM `characters`);
+DELETE FROM `auctionhouse` WHERE `itemowner` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `arena_team_member` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `arena_team` WHERE `arenaTeamId` NOT IN (SELECT `arenaTeamId` FROM `arena_team_member`);
 DELETE FROM `character_account_data` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
