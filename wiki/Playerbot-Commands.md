@@ -302,7 +302,7 @@ command | action
 
 strategy | description
 :---|:---
-``master fishing`` | The strategy is automatically added when ``EnableFishingWithMaster`` is enabled in the config. Strategy can be added manually. Strategy is automatically removed if further than ``EndFishingWithMaster`` from water. Strategy also overrides the follow distance to `FishingDistanceFromMaster`.
+``fish`` | Is on by default. The bot fishes next to you while you fish, when ``EnableFishingWithMaster`` is enabled in the config, until you put your fishing pole away or walk off. To keep a bot from it, use ``nc -fish``.
 
 ## Miscellaneous Commands
 
