@@ -18,7 +18,7 @@ Installs AzerothCore (WotLK 3.3.5a) with mod-playerbots on Ubuntu, for developme
 - The settings in `config/` are made for 3000 bots on 16 threads (AMD 7945HX) and 64 GB of memory. For a
   smaller machine, lower `Playerbots.MinRandomBots` and `Playerbots.MaxRandomBots` in
   `config/modules/playerbots.conf`.
-- Optional: [MySQL 8.4 and tuning](install_mysql_8.4.2_lts.md)
+- [MySQL settings for many bots](install_mysql_8.4.2_lts.md#settings-that-a-server-with-many-bots-needs) (recommended), and MySQL 8.4
 
 ## Installation
 
