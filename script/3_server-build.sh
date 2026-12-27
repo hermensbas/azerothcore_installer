@@ -28,12 +28,15 @@ mmaps_version() {
     [ -n "$tile" ] && od -An -tu4 -j8 -N4 "$tile" | tr -d ' '
 }
 
-# true when the first tile in a folder is the same file as in the client-data release
+# true when the tiles in a folder are the same files as in the client-data release. It looks at every
+# 180th tile, about 20 of them: a generated tile can be the same as the stock one by chance
 mmaps_are_stock() {
-    local tile
-    tile="$(find "$1" -maxdepth 1 -name '*.mmtile' -print -quit 2>/dev/null)"
-    [ -n "$tile" ] && unzip -p "${ROOT_DIR}/_data/data.zip" "mmaps/$(basename "$tile")" 2>/dev/null | \
-        cmp -s - "$tile"
+    local tile result=1
+    while read -r tile; do
+        unzip -p "${ROOT_DIR}/_data/data.zip" "mmaps/$(basename "$tile")" 2>/dev/null | cmp -s - "$tile" || return 1
+        result=0
+    done < <(find "$1" -maxdepth 1 -name '*.mmtile' 2>/dev/null | sort | awk 'NR % 180 == 1')
+    return $result
 }
 
 if [ -n "$MMAP_VERSION" ] && [ "$(mmaps_version "${DATAPATH}/mmaps")" == "$MMAP_VERSION" ] && \
