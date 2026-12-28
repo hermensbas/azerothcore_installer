@@ -53,7 +53,7 @@ Look in the list, or press `Ctrl+F` and search for the text that you see.
 | A bot is stuck | | Whisper `summon` |
 | Many bots do not reach the same place | A travel node is missing there | [Add one](playerbots-travelnode-system.md#bots-cannot-reach-a-place) |
 | A bot does not want to join | Its level or your equipment | `GroupInvitationPermission = 2`, `GearScoreCheck = 0` |
-| Bots do not talk | The chat is off by default | [The six lines](install-mod-playerbots-and-config-settings.md#step-3-playerbotsconf) |
+| Bots do not talk | The chat is off by default | [The five lines](install-mod-playerbots-and-config-settings.md#step-3-playerbotsconf) |
 | Bots talk too much | | Set those lines to 0 |
 | The auction house is empty | It needs a few minutes, or it is off | `.playerbots ah stats` |
 | Everything is in the auction house twice | Two auction house bots | Remove `mod-ah-bot` |

@@ -55,18 +55,17 @@ All settings of the bots are in this one file, also those of the auction house. 
 | 6 cores, 32 GB | 1500 |
 | 8 fast cores or more, 32 GB or more | 3000 |
 
-**These six lines** are the only difference between the defaults and our installer:
+**These five lines** are the only difference between the defaults and our installer:
 
 ```ini
 Playerbots.NonCombatStrategies = "+rpg,+grind,+loot"
 Playerbots.RandomBotTalk = 1
 Playerbots.RandomBotEmote = 1
 Playerbots.EnableBroadcasts = 1
-Playerbots.EnableGreet = 1
 Playerbots.GuildRepliesRate = 100
 ```
 
-The first line lets your own bots quest by themselves. The others make bots talk. Want a silent server? Leave the last five at 0.
+The first line lets your own bots quest by themselves. The others make bots talk. Want a silent server? Leave the last four at 0.
 
 ## Step 4: `worldserver.conf`
 
@@ -131,7 +130,7 @@ for f in worldserver.conf modules/playerbots.conf; do
 done
 ```
 
-For `playerbots.conf` you see the six lines, and the number of bots if you changed it. For `worldserver.conf` you see the lines of step 4.
+For `playerbots.conf` you see the five lines, and the number of bots if you changed it. For `worldserver.conf` you see the lines of step 4.
 
 ## Step 6: first start
 
