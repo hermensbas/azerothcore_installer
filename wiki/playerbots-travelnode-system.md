@@ -1,53 +1,36 @@
 # The travel nodes: how bots find their way
 
-Bots walk, swim, fly and sail through the whole world. For a long trip they use a map of their own: the travel nodes. It works out of the box: you do not have to do anything.
+> **Advanced.** It works out of the box. You only need this page when bots cannot reach a place, or when you are curious.
 
-> **Advanced.** You only need this page when bots cannot reach a place, or when you are curious.
+A bot walks straight to its goal when the walking maps (`mmaps`) show a way. Does that not arrive, because of a mountain or a sea? Then it goes over the **travel nodes**: 4,722 places such as inns, flight masters, docks and cave entrances, with 21,251 tested **links** between them, on foot, by flight, by ship and through portals. It takes the fastest route.
 
-## How it works
+## Commands
 
-| Word | What it is |
+For a game master, in the game. The last two also work in the console, without the dot.
+
+| Command | What it does |
 |---|---|
-| **Node** | A place where bots want to go, or that they must pass: an inn, a flight master, the entrance of a cave, a dock |
-| **Link** | A bot can go from this node to that one. The server has tried it |
-| **Route** | A chain of links to a far place |
+| `.playerbots debug zone showpath=all` | Shows the nodes and links of this zone as lights, for a minute. Also `=node` and `=link` |
+| `.playerbots travel addnode <name>` | Makes a node where you stand. Bots use it at once |
+| `.playerbots travel remnode` | Removes the nearest one, up to 50 yards away. Not one with a flight, ship, lift or portal |
+| `.playerbots travel savenode` | Saves your changes. Without it they are gone after a restart |
+| `.playerbots travel generatenode` | Tries all walking links again at the next start, which then takes about 20 minutes |
 
-A bot goes to a far place in this order:
+Whisper `nc +debug move` to a bot, and it tells you for each step how it goes.
 
-1. **Straight there.** It searches a way on the walking maps (`mmaps`). For most trips that is enough.
-2. **Over the nodes,** when the first search does not arrive, for example because of a mountain or a sea. It takes the fastest route, with the real time of each flight and ship. Is walking faster than the ship? Then it walks.
-3. **One big search,** as a last try.
-4. **No way at all?** Then it gives up, and does something else.
+## Bots cannot reach a place
 
-So the nodes are the plan B. A bot that walks to the next quest does not need them.
+1. Stand there **on the ground**, for example at the junction in the cave, and type `.playerbots travel addnode my junction`.
+2. Look at it with `showpath=all`: are there links to both sides? Send a bot there.
+3. Good? `savenode`. Not good? `remnode`.
 
-**What is in it now:** 4,722 nodes and 21,251 links.
+Add only a few. One node solves it for all bots, and costs nothing.
 
-| Links | |
-|---|---|
-| Walking | 19,458 |
-| Flight masters | 809 |
-| Ships, zeppelins, lifts and trams | 608 |
-| Portals and entrances | 376 |
+> An update of the module can replace all nodes. Write down where your own ones are.
 
-## All commands
+## Pictures
 
-You need a game master account. Type them in the game, or in the console of the server without the dot.
-
-| Command | What it does | Where |
-|---|---|---|
-| `.playerbots debug zone showpath=node` | Shows the nodes of this zone, as lights. They go out after a minute | Game |
-| `.playerbots debug zone showpath=link` | Shows the links between them | Game |
-| `.playerbots debug zone showpath=all` | Shows both | Game |
-| `.playerbots travel addnode <name>` | Makes a node where you stand. Bots use it at once | Game |
-| `.playerbots travel remnode` | Removes the nearest node, up to 50 yards away | Game |
-| `.playerbots travel savenode` | Saves what you added and removed. Without it, all is as before after a restart | Game, console |
-| `.playerbots travel generatenode` | Tries all walking links again at the next start of the server | Game, console |
-| Whisper `nc +debug move` to a bot | It says for each step how it goes, and whether it uses the nodes. `nc -debug move` ends that | Game |
-
-## The pictures
-
-One for each zone, with the nodes in yellow and the walking links in blue. This is Elwynn Forest:
+Nodes in yellow, walking links in blue. This is Elwynn Forest:
 
 ![Elwynn Forest](https://raw.githubusercontent.com/hermensbas/mod-playerbots/master/travelnodes/eastern_kingdoms/Elwynn.jpg)
 
@@ -62,86 +45,22 @@ One for each zone, with the nodes in yellow and the walking links in blue. This 
 | **Northrend** | [Borean Tundra](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/BoreanTundra.jpg), [Crystalsong Forest](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/CrystalsongForest.jpg), [Dragonblight](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/Dragonblight.jpg), [Grizzly Hills](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/GrizzlyHills.jpg), [Howling Fjord](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/HowlingFjord.jpg), [Hrothgar's Landing](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/HrothgarsLanding.jpg), [Icecrown](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/IcecrownGlacier.jpg), [Wintergrasp](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/LakeWintergrasp.jpg), [Sholazar Basin](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/SholazarBasin.jpg), [The Storm Peaks](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/TheStormPeaks.jpg), [Zul'Drak](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/ZulDrak.jpg) |
 </details>
 
-## The tools
+## Tools
 
-They come with the module, in the folder `modules/mod-playerbots`:
-
-| Tool | What it does | How to use it |
-|---|---|---|
-| [Node routes image generator](https://github.com/hermensbas/mod-playerbots/tree/master/tools/node_routes_image_generator) | Draws the pictures, with the nodes that your server has now | Fill in the folder of your game at `CLIENT_DATA` in `installer.env`, then `make node-images` |
-| [Missing node finder](https://github.com/hermensbas/mod-playerbots/tree/master/tools/missing_node_finder) | Reads the log of your server, and tells you where bots found no way and which spot would help | `./build.sh` once, then `./find_nodes.py`, see its page |
-| [Client map extractor](https://github.com/hermensbas/mod-playerbots/tree/master/tools/client_map_extractor) | Makes better walking maps. Without those no node helps | `make mmaps`, or `make client-maps` with your own game |
-
-## Bots cannot reach a place
-
-A node at the right spot solves it for every bot, for example at the junction in a cave. It costs nothing while the server runs.
-
-1. Go there. Stand **on the ground**, with flying off.
-2. Type `.playerbots travel addnode my cave junction`. The server stops for a moment while it looks for the links. Bots use the node at once.
-3. Look at it with `.playerbots debug zone showpath=all`. Does it have links to both sides?
-4. Send a bot there, and watch it.
-
-| | Type this |
+| Tool | What it does |
 |---|---|
-| It works | `.playerbots travel savenode` saves it. At its next start the server makes the final links, which also keep away from groups of creatures |
-| It does not work | Stand near it and type `.playerbots travel remnode`. Or restart the server without saving |
-
-A node with a flight, a ship, a lift or a portal cannot be removed.
-
-**Add only a few, and test each one.** More nodes do not make bots better. They try to walk straight first anyway.
-
-**Do you not know where a node is missing?** Use the missing node finder, see [the tools](#the-tools).
-
-## After an update
-
-> New nodes come with an update of the module, and they **replace all nodes** in your database. Your own ones are gone then. Write down where they were, and add them again.
-
-The server loads them by itself at its next start.
-
-## Make all links again
-
-You almost never need this. It is useful after you changed the world database or made other walking maps.
-
-1. Make a backup:
-
-   ```bash
-   mysqldump --set-gtid-purged=OFF -u acore -p acore_playerbots playerbots_travelnode playerbots_travelnode_link playerbots_travelnode_path > travelnodes_backup.sql
-   ```
-
-2. Type `playerbots travel generatenode` in the console, and restart the server.
-3. Wait. **That start takes about 20 minutes.** All nodes stay, missing ones are added, and the server tries every walking link again.
-
-To go back, stop the server and load the backup:
-
-```bash
-mysql -u acore -p acore_playerbots < travelnodes_backup.sql
-```
-
-<details>
-<summary>What it does, step by step</summary>
-
-1. It removes the walking links. All nodes stay, also yours. The links of flights, portals, ships and lifts stay too.
-2. It looks up the places in the game data: innkeepers, flight masters, spirit healers, world bosses, some dungeon bosses, start places, portals, dungeon entrances, ships, lifts and the centre of each area. A place without a node near it gets one.
-3. From each node it looks for a way to every node within 2000 yards, with the same search and the same walking maps as the bots. Only a way that arrives becomes a link.
-4. It removes links that add nothing. No connection is lost.
-5. It calculates what each link costs: the distance, the swimming, and the level of the creatures on the way.
-6. It saves everything in the database.
-</details>
-
-## Something is wrong
-
-| What you see | Why | What to do |
-|---|---|---|
-| `The travel node tables are empty` in the log | The database has no nodes | Is `Playerbots.Updates.EnableDatabases = 1`? Otherwise use `generatenode` |
-| `There is no way on foot from here to another node` | The spot is on a roof, a rock or in a wall | Stand on the ground where bots walk |
-| `PreloadAllNonInstancedMapGrids is off` in the log | Bots plan their trips over all maps at the same time. For that the whole world must be in memory | Set it to `1` in `worldserver.conf` |
-| Bots stand still everywhere | That is not the nodes. The walking maps are missing | [Check them](install-guide-core-map-generation.md#step-4-get-the-maps) |
-| Bots walk against a wall, or into a gap | The walking maps are old | [Make better ones](install-guide-core-map-generation.md#step-5-advised-make-better-mmaps) |
-| My node is gone | You did not save it, or an update replaced it | Add it again, and `savenode` |
+| [Missing node finder](https://github.com/hermensbas/mod-playerbots/tree/master/tools/missing_node_finder) | Reads the log of your server, and tells you which spot needs a node |
+| [Node routes image generator](https://github.com/hermensbas/mod-playerbots/tree/master/tools/node_routes_image_generator) | Draws the pictures with the nodes of your server: `make node-images` |
+| [Client map extractor](https://github.com/hermensbas/mod-playerbots/tree/master/tools/client_map_extractor) | Better walking maps: `make mmaps`. Do bots walk against walls everywhere? Then it is the maps, and not the nodes |
 
 ## For developers
 
-- The code is in `src/Mgr/Travel/TravelNode.cpp`. The nodes began with those of cmangos.
-- The tables are in the database `acore_playerbots`: `playerbots_travelnode` (the places), `playerbots_travelnode_link` (the links, their type and their cost) and `playerbots_travelnode_path` (each point of a walking link).
-- The type of a link: 1 walking, 2 an entrance or a portal that you walk through, 3 ship, zeppelin, lift or tram, 4 flight master, 6 a portal that you click.
-- How far bots search on the walking maps is `Playerbots.PathSearch.MaxNodes`. **Do not raise it to repair one place:** every bot pays for it in every search. A node is free.
+The code is `src/Mgr/Travel/TravelNode.cpp`. The tables are in `acore_playerbots`:
+
+| Table | What is in it |
+|---|---|
+| `playerbots_travelnode` | The places |
+| `playerbots_travelnode_link` | The links. Type 1 walking, 2 entrance or portal, 3 ship, lift or tram, 4 flight, 6 a portal that you click |
+| `playerbots_travelnode_path` | Each point of a walking link |
+
+Before `generatenode`, make a backup of these three tables. Do not raise `Playerbots.PathSearch.MaxNodes` for one place: every bot pays for it, and a node is free.

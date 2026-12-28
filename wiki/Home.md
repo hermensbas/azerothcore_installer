@@ -64,4 +64,4 @@ You do not need these pages to play or to have a server.
 |---|---|
 | [The travel nodes](playerbots-travelnode-system.md) | Game masters: how bots find their way, and how to help them to a place that they cannot reach |
 | [Measure and find mistakes](advanced-measure-and-debug.md) | Everybody who wants to know what bots do, why the server is slow, or where it crashed |
-| [How the bots work](advanced-how-bots-work.md) | Developers: a short tour of the code |
+| [How the bots talk with the core](https://github.com/hermensbas/mod-playerbots/blob/master/CONTEXT.md) | Developers: threads, opcodes, and what may run where |

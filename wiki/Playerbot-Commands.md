@@ -515,7 +515,7 @@ Several at once: `co +aoe,-threat`. Bots choose the right ones by their talents,
 |---|---|
 | `.playerbots ah stats` | [The auction house](playerbots-ah-config.md#commands) |
 
-For advanced users: [the travel nodes](playerbots-travelnode-system.md#all-commands), and [measuring and debugging](advanced-measure-and-debug.md).
+For advanced users: [the travel nodes](playerbots-travelnode-system.md#commands), and [measuring and debugging](advanced-measure-and-debug.md).
 
 ---
 
