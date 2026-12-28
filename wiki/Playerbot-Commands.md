@@ -515,9 +515,7 @@ Several at once: `co +aoe,-threat`. Bots choose the right ones by their talents,
 |---|---|
 | `.playerbots ah stats` | [The auction house](playerbots-ah-config.md#commands) |
 | `playerbots pmon toggle` | [Measures the bots](install-mod-playerbots-performance-and-config.md#find-out-what-is-slow) |
-| `.playerbots debug zone showpath=node` | Shows the travel nodes of this zone as lights. `=all` also the ways |
-| `.playerbots travel addnode <name>` | A new travel node here. `remnode` removes it, `savenode` saves them all |
-| `playerbots travel generatenode` | Makes all ways between the nodes new at the next start of the server. That start takes long |
+| `.playerbots travel ...` and `.playerbots debug zone ...` | How bots find their way: [all commands of the travel nodes](playerbots-travelnode-system.md#all-commands) |
 | `.playerbots debug bg` | For developers, inside a battleground: the paths that bots take there |
 
 ---

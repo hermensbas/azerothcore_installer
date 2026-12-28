@@ -75,7 +75,6 @@ Change these lines. The first block is needed for bots, the second is taste.
 **For bots:**
 
 ```ini
-PlayerLimit = 0                        # no limit, bots count too
 Quests.IgnoreAutoAccept = 1            # without it bots miss some quests
 PreloadAllNonInstancedMapGrids = 1     # loads the world at the start. Needs more memory
 MapUpdate.Threads = 16                 # see page 4 for your number

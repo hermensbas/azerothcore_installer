@@ -86,7 +86,7 @@ What a random bot does (chapter 7), and which way it takes on a long trip (chapt
 
 ## Groups of random bots
 
-With `Playerbots.RandomBotGroupNearby = 1` random bots invite other bots around them and in their guild. The group quests and fights together, and groups of more than 3 bots also go to rares. A group ends when nothing happens for 15 minutes, and a bot leaves after 5 deaths. Of 100 bots 20 always stay alone.
+With `Playerbots.RandomBotGroupNearby = 1` random bots invite other bots around them and in their guild. The group quests and fights together, and groups of more than 3 bots also go to rares and world bosses. A group ends when nothing happens for 15 minutes, and a bot leaves after 5 deaths. Of 100 bots 20 always stay alone.
 
 It is **off by default**, because a bot in such a group is not free for players:
 

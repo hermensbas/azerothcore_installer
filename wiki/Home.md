@@ -14,7 +14,7 @@ Bots that play World of Warcraft with you: they fill the world, quest, trade, fi
 | **4** | [Speed](install-mod-playerbots-performance-and-config.md) | The right number of bots for your computer |
 | **5** | [Auction house](playerbots-ah-config.md) | Prices and amounts as you want them |
 
-In a hurry? The [azerothcore_installer](https://github.com/hermensbas/azerothcore_installer) does all of it on Ubuntu.
+In a hurry? The [README of the module](https://github.com/hermensbas/mod-playerbots#readme) does all of it with a few `make` commands on Linux, and the [azerothcore_installer](https://github.com/hermensbas/azerothcore_installer) does all of it on Ubuntu.
 
 ## Play
 
@@ -31,6 +31,7 @@ In a hurry? The [azerothcore_installer](https://github.com/hermensbas/azerothcor
 | Page | |
 |---|---|
 | [Settings](Playerbot-Configuration.md) | "I want ..." and the setting for it |
+| [The travel nodes](playerbots-travelnode-system.md) | How bots find their way, and what to do when they cannot reach a place |
 | [Queries](Playerbot-Queries.md) | For the database |
 | [Something does not work](Troubleshooting.md) | What you see, why, and what to do |
 

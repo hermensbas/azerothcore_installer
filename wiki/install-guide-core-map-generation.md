@@ -72,31 +72,20 @@ unzip -q Data.zip && rm Data.zip
 
 Bots find their way with the `mmaps`. The generator of our core makes better ones than the download: bots get stuck less often, for example on spiral ramps. You do this once, and you do **not** need a game client for it.
 
-1. Open the script:
+Stop the server when it is running, and type:
 
-   ```bash
-   nano ~/azerothcore/modules/mod-playerbots/extract_ac_client_data.sh
-   ```
+```bash
+cd ~/azerothcore/modules/mod-playerbots
+make mmaps
+```
 
-2. Set these lines at the top:
-
-   | Setting | Value |
-   |---|---|
-   | `TOOLS_DIR` | The folder with `worldserver`, for example `/home/you/azerothcore/env/dist/bin` |
-   | `EXTRACT_DBC_AND_MAPS` | `false` |
-   | `EXTRACT_VMAPS` | `false` |
-   | `EXTRACT_MMAPS` | `true` |
-   | `MMAP_THREADS` | Number of cores to use. Each one needs 1 to 2 GB of memory |
-
-3. Stop the server when it is running, and start the script:
-
-   ```bash
-   ~/azerothcore/modules/mod-playerbots/extract_ac_client_data.sh
-   ```
+Out of memory? Each core that it uses needs 1 to 2 GB. Set `JOBS=2` in `installer.env` and try it again.
 
 It takes about 8 minutes on 24 cores. With 4 cores, count on an hour.
 
 **Check:** the folder `mmaps` has about 3,800 files that end with `.mmtile`.
+
+How bots use them on a long trip: [the travel nodes](playerbots-travelnode-system.md).
 
 <details>
 <summary>Windows, or without the script</summary>
@@ -112,7 +101,7 @@ Do not change `mmaps-config.yaml`. The movement of the bots was tested with thes
 <details>
 <summary>Make all files from your own game client</summary>
 
-You need the `Data` folder of a 3.3.5a client (build 12340), about 17 GB. Set `WOW_CLIENT_DATA` in the script to that folder, and set all three `EXTRACT_...` lines to `true`. Use a client in **English (enUS)**: bots look up spells by their English name.
+You need a 3.3.5a client (build 12340), about 17 GB. Fill in its folder at `CLIENT_DATA` in `installer.env`, and type `make client-maps` in place of `make mmaps`. Use a client in **English (enUS)**: bots look up spells by their English name.
 </details>
 
 ## When to make the mmaps again

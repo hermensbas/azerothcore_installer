@@ -51,6 +51,7 @@ Look in the list, or press `Ctrl+F` and search for the text that you see.
 | Bots cast no spells | The `dbc` files are not English | Use the files in enUS. Your own game can have any language |
 | A bot does not listen | It has another master, or a filter | Whisper `follow`. Then `reset botAI` |
 | A bot is stuck | | Whisper `summon` |
+| Many bots do not reach the same place | A travel node is missing there | [Add one](playerbots-travelnode-system.md#bots-cannot-reach-a-place) |
 | A bot does not want to join | Its level or your equipment | `GroupInvitationPermission = 2`, `GearScoreCheck = 0` |
 | Bots do not talk | The chat is off by default | [The six lines](install-mod-playerbots-and-config-settings.md#step-3-playerbotsconf) |
 | Bots talk too much | | Set those lines to 0 |

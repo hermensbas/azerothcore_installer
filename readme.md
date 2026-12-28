@@ -51,12 +51,10 @@ The generator of the core branch in `settings.env` makes better ones: bots then 
 example on spiral ramps. Generate them once. This does not need a WoW client.
 
 ```bash
-nano _server/azerothcore/modules/mod-playerbots/extract_ac_client_data.sh
+make -C _server/azerothcore/modules/mod-playerbots mmaps
 ```
 
-Set `TOOLS_DIR` to `<installer folder>/_server/azerothcore/env/dist/bin`, `EXTRACT_DBC_AND_MAPS` and
-`EXTRACT_VMAPS` to `false`, and leave `EXTRACT_MMAPS` on `true`. Then run the script. It takes about 8 minutes
-on 24 threads, and longer with fewer. More about this is in `bash-changes.md` in the same folder.
+It takes about 8 minutes on 24 threads, and longer with fewer.
 
 `build` keeps these mmaps as long as the core needs the same version. With the mmaps of the client data
 release, `build` says so at the end.
