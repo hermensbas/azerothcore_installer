@@ -9,7 +9,7 @@ Installs AzerothCore (WotLK 3.3.5a) with mod-playerbots on Ubuntu, for developme
 - [Daily use](#daily-use)
 - [Client](#client)
 - [Commands in the game](#commands-in-the-game)
-- [Playerbot wiki](wiki/Home.md)
+- [Playerbot wiki](https://github.com/hermensbas/mod-playerbots/blob/master/wiki/Home.md)
 
 ## Requirements
 
@@ -98,8 +98,8 @@ and each setting has its explanation above it:
 | BOT SPECS AND TALENTS | How many healers there are. The builds are in `playerbots.conf.dist`, copy a line from there to change it |
 | ENGINE | How bots think and move. Only for developers |
 
-More: ["I want ..." and the setting for it](wiki/Playerbot-Configuration.md), [the auction house](wiki/playerbots-ah-config.md),
-and [a fast server](wiki/install-mod-playerbots-performance-and-config.md).
+More: ["I want ..." and the setting for it](https://github.com/hermensbas/mod-playerbots/blob/master/wiki/Playerbot-Configuration.md), [the auction house](https://github.com/hermensbas/mod-playerbots/blob/master/wiki/playerbots-ah-config.md),
+and [a fast server](https://github.com/hermensbas/mod-playerbots/blob/master/wiki/install-mod-playerbots-performance-and-config.md).
 
 Set `Playerbots.Enabled = 1` in `config/modules/playerbots.conf` again, and restart:
 
@@ -179,7 +179,7 @@ Addons ([download](https://felbite.com/chromiecraft-addons)):
 
 ## Commands in the game
 
-All bot commands are in [wiki/Playerbot-Commands.md](wiki/Playerbot-Commands.md), all GM commands in the
+All bot commands are in [wiki/Playerbot-Commands.md](https://github.com/hermensbas/mod-playerbots/blob/master/wiki/Playerbot-Commands.md), all GM commands in the
 [AzerothCore wiki](https://www.azerothcore.org/wiki/gm-commands). The ones used most:
 
 ### GM
