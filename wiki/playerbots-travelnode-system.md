@@ -21,8 +21,9 @@ Whisper `nc +debug move` to a bot, and it tells you for each step how it goes.
 ## Bots cannot reach a place
 
 1. Stand there **on the ground**, for example at the junction in the cave, and type `.playerbots travel addnode my junction`.
-2. Look at it with `showpath=all`: are there links to both sides? Send a bot there.
-3. Good? `savenode`. Not good? `remnode`.
+2. Look at it with `showpath=all`: are there links to both sides?
+3. Send a bot there: type `.gps` at the goal, and whisper a bot that stands outside `go <x>,<y>` with those numbers.
+4. Good? `savenode`. Not good? `remnode`.
 
 Add only a few. One node solves it for all bots, and costs nothing.
 
