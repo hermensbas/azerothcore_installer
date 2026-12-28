@@ -1,53 +1,63 @@
-## Raid Completion Status
-This page maintains a brief overview of raids that are currently possible to complete with playerbots and note which raids and bosses have active strategies implemented. A more detailed list of implemented strategies can be found here: https://github.com/mod-playerbots/mod-playerbots/wiki/Playerbot-Raid-Strategy-Guide
+# Raids and dungeons: what works
 
-"Unknown" denotes raids that have not been thoroughly tested and verified.
+Which raids can you finish with bots? How each fight works is in the [raid guide](Playerbot-Raid-Strategy-Guide.md).
 
-## Vanilla
+| Sign | It means |
+|---|---|
+| ✅ | You can finish it |
+| ⚠️ | You can finish it, but you have to help, or not every boss |
+| ❌ | Not for bots yet |
 
-Raid | Completion Status | Notes
-:---|:---|:---
-``Molten Core`` | Completable | Raid strategy implemented for all bosses. 
-``Blackwing Lair`` | Completable | Raid strategy implemented for: added automatic Onyxia Scale Cloak buff to playerbots, bots automatically disable suppression devices, and bots automatically clear Brood Affliction: Bronze on Chromaggus. Otherwise every boss is defeatable with minimal to moderate knowledge and planning. 
-``Zul'Gurub`` | Completable | No raid strategies implemented. Every boss is defeatable with minimal to moderate knowledge and planning. 
-``Ruins of Ahn'Qiraj`` | Completable | Raid strategy implemented for: Ossirian. Otherwise every boss is defeatable with basic knowledge and planning. 
-``Ahn'Qiraj`` | WIP | Needs strategies. No strategies implemented at this time. Every boss up to Twin Emperors and C’thun is completable
-``Naxxramas`` | Not supported | 
+With equipment that fits the raid. Bots switch the right strategy on by themselves when they go in.
 
-## Burning Crusade
+## Classic
 
-Raid | Completion Status | Notes
-:---|:---|:---
-``Karazhan`` | Completable | Raid strategy implemented for all bosses except the Chess Event, which is soloable without any bot involvement.
-``Magtheridon's Lair`` | Completable | Raid strategies have been implemented for Magtheridon.
-``Gruul’s Lair`` | Completable | Raid strategies have been implemented for both bosses.
-``Serpentshrine Cavern`` | Partially completable | Strategy is currently in PR, but some bosses are defeatable with moderate knowledge and planning except for Lady Vashj who will require strats.
-``Tempest Keep`` | Not completable| It is not possible to pass A'lar until strategies are implemented.
-``Hyjal Summit`` | Completable | No strategies implemented, but every boss is defeatable with moderate knowledge and planning.
-``Black Temple`` | Partially completable | Every boss is completable without strategy except Council and Illidan. Council is hard and requires proper RTI marks. Illidan looks unkillable without strategy.
-``Zul’Aman`` | Unknown | Unknown
-``Sunwell Plateau`` | Unknown | Unknown
+| Raid | | Bots know |
+|---|---|---|
+| Molten Core | ✅ | All bosses |
+| Onyxia's Lair | ✅ | All three phases |
+| Blackwing Lair | ✅ | All bosses. You control Razorgore |
+| Zul'Gurub | ✅ | Thekal and Hakkar. The other bosses are easy |
+| Ruins of Ahn'Qiraj | ✅ | Ossirian. The other bosses are easy |
+| Temple of Ahn'Qiraj | ✅ | All bosses. Twin Emperors and C'Thun need icons |
+
+## The Burning Crusade
+
+| Raid | | Bots know |
+|---|---|---|
+| Karazhan | ✅ | All bosses. You play the chess game alone |
+| Gruul's Lair | ✅ | Both bosses |
+| Magtheridon's Lair | ✅ | Magtheridon |
+| Serpentshrine Cavern | ✅ | All bosses |
+| Tempest Keep | ✅ | All bosses |
+| Mount Hyjal | ✅ | All bosses. You lead the waves before them |
+| Black Temple | ✅ | All bosses |
+| Zul'Aman | ✅ | All bosses |
+| Sunwell Plateau | ✅ | All bosses |
 
 ## Wrath of the Lich King
 
-Raid | Completion Status | Notes
-:---|:---|:---
-``Naxxramas`` | Completable | Raid strategy implemented for most bosses. Otherwise every boss is defeatable with moderate knowledge and planning. Not applicable for 40 man
-``Vault of Archavon`` | WIP | Raid strategy implemented for: Emalon. Needs more strategies. Archavon is defeatable with minimal knowledge and planning.
-``Obsidian Sanctum`` | Completable | Raid strategy implemented for: Sartharion up to two drakes. Must kill Vesperon first. 
-``Eye of Eternity`` | Completable | Raid strategy implemented for: Malygos. 
-``Ulduar`` | WIP | Raid strategy implemented for: Up to Yogg-Saron.
-``Trial of the Crusader`` | WIP | Needs strategies.
-``Onyxia’s Lair`` | Completable | Raid strategy implemented for: Onyxia.
-``Icecrown Citadel`` | Completable | All necessary raid bosses have implemented raid strategies. Heroic mode is still WIP.
-``Ruby Sanctum`` | Unknown | Unknown
+| Raid | | Bots know |
+|---|---|---|
+| Naxxramas | ✅ | Most bosses |
+| Obsidian Sanctum | ⚠️ | Sartharion with up to two drakes. Kill Vesperon first |
+| Eye of Eternity | ✅ | Malygos |
+| Vault of Archavon | ⚠️ | Emalon, and fire resistance for Koralon |
+| Ulduar | ⚠️ | All bosses except Algalon. Some fights changed in the core later |
+| Trial of the Crusader | ❌ | Nothing |
+| Icecrown Citadel | ✅ | All bosses |
+| Ruby Sanctum | ✅ | All bosses |
 
-## Special Thanks
-Special thanks to all of the contributors who designed these raid strategies:
+## Dungeons
 
-Bobblybook: Obsidian Sanctum, Eye of Eternity  
-Crow: Karazhan, Gruul's Lair, Magtheridon's Lair  
-Gromleq: Vault of Archavon, Ulduar  
-Liyunfan: Naxxramas  
-Noscopez: Icecrown Citadel  
-Revision: Karazhan  
+Most dungeons need no special strategy. In these, bots know the dangerous parts:
+
+| Time | Dungeons |
+|---|---|
+| Classic | Maraudon |
+| The Burning Crusade | Hellfire Ramparts, Underbog, Auchenai Crypts, Sethekk Halls, The Mechanar, Magisters' Terrace |
+| Wrath of the Lich King | Utgarde Keep, Utgarde Pinnacle, The Nexus, The Oculus, Azjol-Nerub, Ahn'kahet, Drak'Tharon Keep, Violet Hold, Gundrak, Halls of Stone, Halls of Lightning, The Culling of Stratholme, Trial of the Champion, The Forge of Souls, Pit of Saron |
+
+## Thanks
+
+These people wrote the strategies: Bobblybook (Obsidian Sanctum, Eye of Eternity), Celandrial and CodaBottle (Temple of Ahn'Qiraj), Crow (the raids of The Burning Crusade), Gromleq (Vault of Archavon, Ulduar), Liyunfan (Naxxramas), Noscopez (Icecrown Citadel, Ruby Sanctum), Revision (Karazhan).

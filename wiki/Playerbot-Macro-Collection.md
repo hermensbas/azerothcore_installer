@@ -52,7 +52,7 @@ To make bots stay in place and assist you in attack:
 /p do stay
 ```
 
-## Targeting predefinied creature
+## Put the skull on a creature by its name
 
 To focus bots on target for example Web Wrap:
 

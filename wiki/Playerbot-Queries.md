@@ -1,11 +1,104 @@
-### clear bots
+# Useful queries
+
+For MySQL. **Make a backup first, and stop the server** before you delete or change something:
+
 ```bash
+mysqldump -u acore -p acore_characters > characters.sql
+```
+
+The accounts of random bots begin with `rndbot`. If you changed `RandomBotAccount.Prefix`, use your own name below.
+
+## Look, change nothing
+
+**How many bots are online, for each level**
+
+```sql
+SELECT c.level, COUNT(*) AS bots
+FROM acore_characters.characters c
+JOIN acore_auth.account a ON a.id = c.account
+WHERE a.username LIKE 'RNDBOT%' AND c.online = 1
+GROUP BY c.level ORDER BY c.level;
+```
+
+**Characters of real players**
+
+```sql
+SELECT a.username, c.name, c.level, c.online
+FROM acore_characters.characters c
+JOIN acore_auth.account a ON a.id = c.account
+WHERE a.username NOT LIKE 'RNDBOT%'
+ORDER BY a.username, c.level DESC;
+```
+
+**The characters of one account**
+
+```sql
+SELECT a.id AS account, c.guid AS character_id, c.name
+FROM acore_auth.account a
+JOIN acore_characters.characters c ON c.account = a.id
+WHERE a.username = 'MYNAME';
+```
+
+**The richest bots**
+
+```sql
+SELECT c.name, c.level, FLOOR(c.money / 10000) AS gold
+FROM acore_characters.characters c
+JOIN acore_auth.account a ON a.id = c.account
+WHERE a.username LIKE 'RNDBOT%'
+ORDER BY c.money DESC LIMIT 20;
+```
+
+**The size of the databases**
+
+```sql
+SELECT table_schema AS db, ROUND(SUM(data_length + index_length) / 1024 / 1024) AS mb
+FROM information_schema.tables
+WHERE table_schema LIKE 'acore%' GROUP BY table_schema;
+```
+
+## The address and the name of the server
+
+A player on another computer needs this address:
+
+```sql
+UPDATE acore_auth.realmlist SET address = '192.168.1.10', name = 'My server' WHERE id = 1;
+```
+
+## Empty the auction house
+
+Better: type `.playerbots ah clear` in the game. It only deletes the auctions of the bots. This one deletes **all** auctions, also those of players:
+
+```sql
+DELETE FROM acore_characters.auctionhouse;
+```
+
+## Free the disk
+
+Old copies that MySQL keeps. Not when you copy your database to a second server:
+
+```sql
+PURGE BINARY LOGS BEFORE NOW();
+```
+
+## Delete all random bots
+
+**The easy way, without a query:** set `Playerbots.DeleteRandomBotAccounts = 1`, start the server, and set it back to `0` when it stopped.
+
+<details>
+<summary>The same with a query, with the server stopped</summary>
+
+It keeps all players and their characters.
+
+```sql
 USE `acore_playerbots`;
 DELETE FROM `playerbots_random_bots`;
 DELETE FROM `playerbots_account_type`;
 
 USE `acore_characters`;
 DELETE FROM `characters` WHERE `account` IN (SELECT `id` FROM `acore_auth`.`account` WHERE `username` LIKE 'RNDBOT%') OR `account` NOT IN (SELECT `id` FROM `acore_auth`.`account`);
+DELETE `item_instance` FROM `item_instance` JOIN `auctionhouse` ON `auctionhouse`.`itemguid` = `item_instance`.`guid` WHERE `auctionhouse`.`itemowner` NOT IN (SELECT `guid` FROM `characters`);
+DELETE FROM `auctionhouse` WHERE `itemowner` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `arena_team_member` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `arena_team` WHERE `arenaTeamId` NOT IN (SELECT `arenaTeamId` FROM `arena_team_member`);
 DELETE FROM `character_account_data` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
@@ -25,7 +118,7 @@ DELETE FROM `character_queststatus` WHERE `guid` NOT IN (SELECT `guid` FROM `cha
 DELETE FROM `character_queststatus_rewarded` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_reputation` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_skills` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
-DELETE FROM `character_social` WHERE `friend` NOT IN (SELECT `guid` FROM `characters`);
+DELETE FROM `character_social` WHERE `friend` NOT IN (SELECT `guid` FROM `characters`) OR `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_spell` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_spell_cooldown` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
 DELETE FROM `character_talent` WHERE `guid` NOT IN (SELECT `guid` FROM `characters`);
@@ -47,4 +140,6 @@ USE `acore_auth`;
 DELETE FROM `account` WHERE `username` LIKE 'RNDBOT%';
 DELETE FROM `realmcharacters` WHERE `acctid` NOT IN (SELECT `id` FROM `account`);
 ```
-[Thanks to noisiver@Revision](https://github.com/noisiver/codebase/blob/master/SQL%2FAzerothCore%2Fdelete_playerbots.sql)
+
+Thanks to [noisiver](https://github.com/noisiver/codebase/blob/master/SQL%2FAzerothCore%2Fdelete_playerbots.sql).
+</details>

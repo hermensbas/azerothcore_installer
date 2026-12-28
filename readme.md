@@ -89,6 +89,20 @@ it, a client on another computer cannot enter the world.
 
 ### 5. Playerbots and the auction house
 
+All settings of the bots, also those of the auction house, are in `config/modules/playerbots.conf`. It has five parts,
+and each setting has its explanation above it:
+
+| Part | What is in it |
+|---|---|
+| SERVER | Number of bots, performance, what they do, your own bots, chat, equipment |
+| LEVEL BRACKETS | How many bots there are of each level |
+| AUCTION HOUSE | What bots sell and buy |
+| BOT SPECS AND TALENTS | How many healers there are. The builds are in `playerbots.conf.dist`, copy a line from there to change it |
+| ENGINE | How bots think and move. Only for developers |
+
+More: ["I want ..." and the setting for it](wiki/Playerbot-Configuration.md), [the auction house](wiki/playerbots-ah-config.md),
+and [a fast server](wiki/install-mod-playerbots-performance-and-config.md).
+
 Set `Playerbots.Enabled = 1` in `config/modules/playerbots.conf` again, and restart:
 
 ```bash
@@ -203,7 +217,7 @@ All bot commands are in [wiki/Playerbot-Commands.md](wiki/Playerbot-Commands.md)
 
 /w <bot> autogear                          equipment, see the limits in playerbots.conf
 /w <bot> maintenance                       skills, spells, talents, ammo, food and other supplies
-/w <bot> nc +new rpg,+grind,+gather,+loot,+quest
+/w <bot> nc +rpg,+grind,+gather,+loot,+quest
 /w <bot> nc +pvp                           attack players on sight (nc -pvp to stop)
 /w <bot> co +passive                       do not attack (co -passive to stop)
 ```

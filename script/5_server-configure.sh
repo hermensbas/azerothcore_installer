@@ -52,7 +52,6 @@ merge_config() {
 merge_config authserver.conf
 merge_config worldserver.conf
 merge_config modules/playerbots.conf
-merge_config modules/playerbots-ah.conf
 
 
 ##########################################################################################
