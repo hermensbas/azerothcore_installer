@@ -51,7 +51,7 @@ The generator of the core branch in `settings.env` makes better ones: bots then 
 example on spiral ramps. Generate them once. This does not need a WoW client.
 
 ```bash
-make -C _server/azerothcore/modules/mod-playerbots mmaps
+make -C _server/azerothcore/modules/mod-playerbots playerbot-map
 ```
 
 It takes about 8 minutes on 24 threads, and longer with fewer.
