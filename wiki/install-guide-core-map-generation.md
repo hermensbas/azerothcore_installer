@@ -79,7 +79,7 @@ cd ~/azerothcore/modules/mod-playerbots
 make mmaps
 ```
 
-Out of memory? Each core that it uses needs 1 to 2 GB. Set `JOBS=2` in `installer.env` and try it again.
+Out of memory? Each core that it uses needs 1 to 2 GB. Set `JOBS=2` in `Makefile.env` and try it again.
 
 It takes about 8 minutes on 24 cores. With 4 cores, count on an hour.
 
@@ -101,7 +101,7 @@ Do not change `mmaps-config.yaml`. The movement of the bots was tested with thes
 <details>
 <summary>Make all files from your own game client</summary>
 
-You need a 3.3.5a client (build 12340), about 17 GB. Fill in its folder at `CLIENT_DATA` in `installer.env`, and type `make client-maps` in place of `make mmaps`. Use a client in **English (enUS)**: bots look up spells by their English name.
+You need a 3.3.5a client (build 12340), about 17 GB. Fill in its folder at `CLIENT_DATA` in `Makefile.env`, and type `make client-maps` in place of `make mmaps`. Use a client in **English (enUS)**: bots look up spells by their English name.
 </details>
 
 ## When to make the mmaps again
