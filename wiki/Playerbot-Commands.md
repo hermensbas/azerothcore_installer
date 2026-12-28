@@ -514,9 +514,8 @@ Several at once: `co +aoe,-threat`. Bots choose the right ones by their talents,
 | Command | What it does |
 |---|---|
 | `.playerbots ah stats` | [The auction house](playerbots-ah-config.md#commands) |
-| `playerbots pmon toggle` | [Measures the bots](install-mod-playerbots-performance-and-config.md#find-out-what-is-slow) |
-| `.playerbots travel ...` and `.playerbots debug zone ...` | How bots find their way: [all commands of the travel nodes](playerbots-travelnode-system.md#all-commands) |
-| `.playerbots debug bg` | For developers, inside a battleground: the paths that bots take there |
+
+For advanced users: [the travel nodes](playerbots-travelnode-system.md#all-commands), and [measuring and debugging](advanced-measure-and-debug.md).
 
 ---
 

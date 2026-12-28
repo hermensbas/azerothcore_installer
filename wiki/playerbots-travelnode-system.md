@@ -2,7 +2,7 @@
 
 Bots walk, swim, fly and sail through the whole world. For a long trip they use a map of their own: the travel nodes. It works out of the box: you do not have to do anything.
 
-**Read this page when** you want to know how it works, when bots cannot reach a place, or when you want to add a node.
+> **Advanced.** You only need this page when bots cannot reach a place, or when you are curious.
 
 ## How it works
 
@@ -47,7 +47,12 @@ You need a game master account. Type them in the game, or in the console of the 
 
 ## The pictures
 
-One for each zone, with the nodes in yellow and the walking links in blue:
+One for each zone, with the nodes in yellow and the walking links in blue. This is Elwynn Forest:
+
+![Elwynn Forest](https://raw.githubusercontent.com/hermensbas/mod-playerbots/master/travelnodes/eastern_kingdoms/Elwynn.jpg)
+
+<details>
+<summary>The pictures of all 72 zones</summary>
 
 | | |
 |---|---|
@@ -55,8 +60,7 @@ One for each zone, with the nodes in yellow and the walking links in blue:
 | **Kalimdor** | [Ashenvale](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Ashenvale.jpg), [Azshara](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Azshara.jpg), [Azuremyst Isle](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/AzuremystIsle.jpg), [The Barrens](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Barrens.jpg), [Bloodmyst Isle](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/BloodmystIsle.jpg), [Darkshore](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Darkshore.jpg), [Darnassus](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Darnassus.jpg), [Desolace](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Desolace.jpg), [Durotar](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Durotar.jpg), [Dustwallow Marsh](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Dustwallow.jpg), [Felwood](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Felwood.jpg), [Feralas](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Feralas.jpg), [Moonglade](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Moonglade.jpg), [Mulgore](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Mulgore.jpg), [Orgrimmar](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Orgrimmar.jpg), [Silithus](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Silithus.jpg), [Stonetalon Mountains](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/StonetalonMountains.jpg), [Tanaris](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Tanaris.jpg), [Teldrassil](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Teldrassil.jpg), [The Exodar](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/TheExodar.jpg), [Thousand Needles](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/ThousandNeedles.jpg), [Thunder Bluff](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/ThunderBluff.jpg), [Un'Goro Crater](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/UngoroCrater.jpg), [Winterspring](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/kalimdor/Winterspring.jpg) |
 | **Outland** | [Blade's Edge Mountains](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/BladesEdgeMountains.jpg), [Hellfire Peninsula](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/Hellfire.jpg), [Nagrand](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/Nagrand.jpg), [Netherstorm](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/Netherstorm.jpg), [Shadowmoon Valley](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/ShadowmoonValley.jpg), [Shattrath City](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/ShattrathCity.jpg), [Terokkar Forest](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/TerokkarForest.jpg), [Zangarmarsh](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/outland/Zangarmarsh.jpg) |
 | **Northrend** | [Borean Tundra](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/BoreanTundra.jpg), [Crystalsong Forest](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/CrystalsongForest.jpg), [Dragonblight](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/Dragonblight.jpg), [Grizzly Hills](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/GrizzlyHills.jpg), [Howling Fjord](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/HowlingFjord.jpg), [Hrothgar's Landing](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/HrothgarsLanding.jpg), [Icecrown](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/IcecrownGlacier.jpg), [Wintergrasp](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/LakeWintergrasp.jpg), [Sholazar Basin](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/SholazarBasin.jpg), [The Storm Peaks](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/TheStormPeaks.jpg), [Zul'Drak](https://github.com/hermensbas/mod-playerbots/blob/master/travelnodes/northrend/ZulDrak.jpg) |
-
-![Elwynn Forest](https://raw.githubusercontent.com/hermensbas/mod-playerbots/master/travelnodes/eastern_kingdoms/Elwynn.jpg)
+</details>
 
 ## The tools
 
@@ -113,7 +117,8 @@ To go back, stop the server and load the backup:
 mysql -u acore -p acore_playerbots < travelnodes_backup.sql
 ```
 
-**What it does, step by step:**
+<details>
+<summary>What it does, step by step</summary>
 
 1. It removes the walking links. All nodes stay, also yours. The links of flights, portals, ships and lifts stay too.
 2. It looks up the places in the game data: innkeepers, flight masters, spirit healers, world bosses, some dungeon bosses, start places, portals, dungeon entrances, ships, lifts and the centre of each area. A place without a node near it gets one.
@@ -121,6 +126,7 @@ mysql -u acore -p acore_playerbots < travelnodes_backup.sql
 4. It removes links that add nothing. No connection is lost.
 5. It calculates what each link costs: the distance, the swimming, and the level of the creatures on the way.
 6. It saves everything in the database.
+</details>
 
 ## Something is wrong
 

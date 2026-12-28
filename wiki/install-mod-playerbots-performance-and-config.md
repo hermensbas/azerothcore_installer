@@ -87,15 +87,6 @@ With 3000 bots the worldserver uses about 10 GB, and MySQL about 6 GB with our s
 | Fewer bots | |
 | `innodb_buffer_pool_size = 2G` | MySQL uses less |
 
-## Find out what is slow
-
-In the console of the worldserver:
-
-| Command | What it does |
-|---|---|
-| `playerbots pmon toggle` | Starts to measure the bots. Type it again to stop |
-| `playerbots pmon tick` | Shows the time for each thing that bots do |
-| `playerbots rndbot stats` | Shows how many bots there are and what they do |
-| `server info` | Shows Mean and the longest update |
+Do you want to know exactly what costs time? [Measure it](advanced-measure-and-debug.md#what-costs-time).
 
 **Next:** [5. The auction house](playerbots-ah-config.md)

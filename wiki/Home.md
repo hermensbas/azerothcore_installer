@@ -2,9 +2,29 @@
 
 Bots that play World of Warcraft with you: they fill the world, quest, trade, fight in battlegrounds, and go into dungeons and raids with you.
 
-## Install
+**Choose what fits you:**
 
-**Do these pages in this order.** Each one ends with a link to the next.
+| | |
+|---|---|
+| [**I want to play**](#i-want-to-play) | Get bots, tell them what to do, and go into a dungeon or raid |
+| [**I have a server**](#i-have-a-server) | Install it, choose the number of bots, and change the settings |
+| [**Advanced**](#advanced) | Repair the ways of the bots, measure, or change the code |
+
+## I want to play
+
+| Page | |
+|---|---|
+| [Commands](Playerbot-Commands.md) | How you get bots, and what you can tell them. Begin with the quick start |
+| [Raids and dungeons: what works](Playerbot-Raid-Completion-Status.md) | Before you begin |
+| [Raid guide](Playerbot-Raid-Strategy-Guide.md) | What bots do in each fight, and what you do |
+| [Macros](Playerbot-Macro-Collection.md) | Ready to copy |
+| [Addons and other modules](Playerbot-Addons-and-Sub‐Modules.md) | Buttons in place of commands |
+
+## I have a server
+
+**The easy way, on Linux:** the [README of the module](https://github.com/hermensbas/mod-playerbots#readme). A few `make` commands, and you are done.
+
+**By hand, or on Windows:** do these pages in this order. Each one ends with a link to the next.
 
 | | Page | What you have after it |
 |---|---|---|
@@ -14,28 +34,16 @@ Bots that play World of Warcraft with you: they fill the world, quest, trade, fi
 | **4** | [Speed](install-mod-playerbots-performance-and-config.md) | The right number of bots for your computer |
 | **5** | [Auction house](playerbots-ah-config.md) | Prices and amounts as you want them |
 
-In a hurry? The [README of the module](https://github.com/hermensbas/mod-playerbots#readme) does all of it with a few `make` commands on Linux, and the [azerothcore_installer](https://github.com/hermensbas/azerothcore_installer) does all of it on Ubuntu.
-
-## Play
-
-| Page | |
-|---|---|
-| [Commands](Playerbot-Commands.md) | How you get bots, and what you can tell them |
-| [Raids and dungeons: what works](Playerbot-Raid-Completion-Status.md) | Before you begin |
-| [Raid guide](Playerbot-Raid-Strategy-Guide.md) | What bots do in each fight, and what you do |
-| [Macros](Playerbot-Macro-Collection.md) | Ready to copy |
-| [Addons and other modules](Playerbot-Addons-and-Sub‐Modules.md) | Buttons in place of commands |
-
-## Run your server
+**When it runs:**
 
 | Page | |
 |---|---|
 | [Settings](Playerbot-Configuration.md) | "I want ..." and the setting for it |
-| [The travel nodes](playerbots-travelnode-system.md) | How bots find their way, and what to do when they cannot reach a place |
-| [Queries](Playerbot-Queries.md) | For the database |
 | [Something does not work](Troubleshooting.md) | What you see, why, and what to do |
+| [Queries](Playerbot-Queries.md) | For the database |
 
-## Update
+<details>
+<summary>Update by hand</summary>
 
 Always the core **and** the module, together:
 
@@ -46,3 +54,14 @@ cd ../.. && ./acore.sh compiler build
 ```
 
 Then look for new settings in `playerbots.conf.dist`. Make a [backup](installation-database-and-config.md#backups) first.
+</details>
+
+## Advanced
+
+You do not need these pages to play or to have a server.
+
+| Page | For |
+|---|---|
+| [The travel nodes](playerbots-travelnode-system.md) | Game masters: how bots find their way, and how to help them to a place that they cannot reach |
+| [Measure and find mistakes](advanced-measure-and-debug.md) | Everybody who wants to know what bots do, why the server is slow, or where it crashed |
+| [How the bots work](advanced-how-bots-work.md) | Developers: a short tour of the code |
