@@ -1,5 +1,10 @@
 # azerothcore_installer
 
+> **Deprecated.** You do not need this installer any more: [mod-playerbots](https://github.com/hermensbas/mod-playerbots#install)
+> installs itself now, with one `make` command for each step. Begin there for a new server.
+>
+> You already have a server that was made with this installer? It goes on working, but this repository gets no more updates.
+
 Installs AzerothCore (WotLK 3.3.5a) with mod-playerbots on Ubuntu, for development and play.
 
 [![Intro!](https://i3.ytimg.com/vi/iCn14KLCerY/maxresdefault.jpg)](https://www.youtube.com/watch?v=iCn14KLCerY)
